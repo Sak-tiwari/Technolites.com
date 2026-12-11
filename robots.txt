@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://technolites.com/sitemap.xml
