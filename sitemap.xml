@@ -1,6 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://technolites.com/</loc><lastmod>2026-12-12</lastmod><priority>1.0</priority></url>
+  <url><loc>https://technolites.com/technology/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
+  <url><loc>https://technolites.com/technology/website-development/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://technolites.com/technology/mobile-app-development/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://technolites.com/technology/custom-software-development/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://technolites.com/technology/ai-automation/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://technolites.com/talent/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
+  <url><loc>https://technolites.com/talent/career-support/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://technolites.com/startup/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
+  <url><loc>https://technolites.com/about/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
+  <url><loc>https://technolites.com/contact/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
+  <url><loc>https://technolites.com/job-support/countries/usa/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://technolites.com/job-support/countries/uk/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://technolites.com/job-support/countries/canada/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://technolites.com/job-support/countries/australia/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://technolites.com/job-support/countries/europe/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://technolites.com/job-support/countries/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://technolites.com/job-support/</loc><lastmod>2026-12-12</lastmod><priority>1.0</priority></url>
   <url><loc>https://technolites.com/job-support/services/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://technolites.com/job-support/services/devops-job-support/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
@@ -37,6 +53,9 @@
   <url><loc>https://technolites.com/job-support/terms/</loc><lastmod>2026-12-12</lastmod><priority>0.3</priority></url>
   <url><loc>https://technolites.com/job-support/cancellation-policy/</loc><lastmod>2026-12-12</lastmod><priority>0.3</priority></url>
   <url><loc>https://technolites.com/job-support/blog/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://technolites.com/job-support/blog/what-is-it-job-support/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://technolites.com/job-support/blog/outsourcing-web-and-app-development-to-india/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
+  <url><loc>https://technolites.com/job-support/blog/it-interview-preparation-us-uk/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://technolites.com/job-support/blog/what-to-share-before-a-job-support-session/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://technolites.com/job-support/blog/first-90-days-in-a-new-it-role/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://technolites.com/job-support/blog/monthly-vs-bi-weekly-job-support/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>

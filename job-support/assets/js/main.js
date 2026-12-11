@@ -13,6 +13,15 @@
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest("a")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
+    });
   }
 
   // Footer year
@@ -93,64 +102,103 @@
     else if (h.indexOf("/contact/") > -1) track("click-contact");
   });
 
-  // ---- Enquiry form: every enquiry is emailed to the team ------------------
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
+  // ---- Enquiry form ---------------------------------------------------------
+  // Every enquiry is saved to the Technolites lead database and a copy is emailed.
+  var LEAD_ENDPOINT = "https://technolites-leads.vercel.app/api/lead";
+  var MAIL_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
+  var JOB = ["Job support", "Interview and career help"];
+  var PROJECT = ["Website development", "Mobile app development", "Custom software or SaaS", "AI and automation", "Hiring and recruitment", "Startup services"];
   var form = document.getElementById("enquiry");
   if (form) {
+    var q = new URLSearchParams(window.location.search);
+    var get = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; };
+    var setSel = function (n, v) { var el = form.querySelector('[name="' + n + '"]'); if (!el || !v) return; for (var i = 0; i < el.options.length; i++) { if (el.options[i].value === v) { el.selectedIndex = i; return; } } };
     var tz = form.querySelector('[name="timezone"]');
     if (tz && !tz.value) tz.value = localZone();
     var err = form.querySelector(".form-error");
     var ok = form.querySelector(".form-ok");
     var sent = false;
-    var get = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; };
+
+    // Pre-fill from the address: ?service=, ?tech=, ?plan=
+    if (q.get("service")) setSel("service", q.get("service"));
+    if (q.get("tech")) { setSel("tech", q.get("tech")); if (!get("service")) setSel("service", "Job support"); }
+    if (q.get("plan")) { setSel("plan", q.get("plan") === "monthly" ? "Monthly" : (q.get("plan") === "biweekly" ? "Bi-weekly" : "")); if (!get("service")) setSel("service", "Job support"); }
+
+    function showFields() {
+      var svc = get("service");
+      form.querySelectorAll('[data-for="jobsupport"]').forEach(function (el) { el.hidden = JOB.indexOf(svc) < 0; });
+      form.querySelectorAll('[data-for="project"]').forEach(function (el) { el.hidden = PROJECT.indexOf(svc) < 0; });
+    }
+    var svcSel = form.querySelector('[name="service"]');
+    if (svcSel) svcSel.addEventListener("change", showFields);
+    showFields();
 
     function valid(needContact) {
       var msg = "";
-      if (!get("name") || !get("tech") || !get("message")) msg = "Please add your name, the technology and a short description.";
+      if (!get("service")) msg = "Please choose what you need help with.";
+      else if (!get("name") || !get("message")) msg = "Please add your name and a short description.";
       else if (needContact && !get("email") && !get("phone")) msg = "Please add your email or WhatsApp number so we can reply.";
       else if (get("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("email"))) msg = "Please check your email address.";
       if (err) err.textContent = msg;
       return !msg;
     }
 
+    function isJob() { return JOB.indexOf(get("service")) > -1; }
+    function isProject() { return PROJECT.indexOf(get("service")) > -1; }
+
     function text() {
       return [
-        "Hello Technolites, I'd like a free job support consultation.",
+        "Hello Technolites, I'd like a free consultation.",
         "",
+        "Service: " + get("service"),
         "Name: " + get("name"),
         get("email") ? "Email: " + get("email") : "",
         get("phone") ? "WhatsApp: " + get("phone") : "",
         get("country") ? "Country: " + get("country") : "",
-        get("timezone") ? "Time zone: " + get("timezone") : "",
-        "Technology: " + get("tech"),
-        get("plan") ? "Preferred plan: " + get("plan") : "",
-        get("sessions") ? "Sessions per week: " + get("sessions") : "",
+        isJob() && get("timezone") ? "Time zone: " + get("timezone") : "",
+        isJob() && get("tech") ? "Technology: " + get("tech") : "",
+        isJob() && get("plan") ? "Preferred plan: " + get("plan") : "",
+        isJob() && get("sessions") ? "Sessions per week: " + get("sessions") : "",
+        isProject() && get("company") ? "Company: " + get("company") : "",
+        isProject() && get("budget") ? "Budget: " + get("budget") : "",
         "",
-        "What I need help with:",
+        "Details:",
         get("message")
       ].filter(function (l, i, arr) { return l !== "" || (arr[i - 1] !== ""); }).join("\n");
     }
 
-    // Send the enquiry to the team's inbox. `via` records which button was used.
-    function save(via) {
-      if (sent || get("_honey")) return Promise.resolve(true);
-      var data = {
-        _subject: "New job support enquiry: " + get("tech") + " (" + get("name") + ")",
-        _template: "table",
-        _captcha: "false",
-        name: get("name"), email: get("email"), whatsapp: get("phone"),
-        country: get("country"), time_zone: get("timezone"), technology: get("tech"),
-        plan: get("plan"), sessions_per_week: get("sessions"), message: get("message"),
-        sent_via: via, page: location.href
+    function payload(via) {
+      return {
+        service: get("service"), name: get("name"), email: get("email"), whatsapp: get("phone"),
+        country: get("country"), time_zone: get("timezone"),
+        technology: isJob() ? get("tech") : "", plan: isJob() ? get("plan") : "", sessions_per_week: isJob() ? get("sessions") : "",
+        company: isProject() ? get("company") : "", budget: isProject() ? get("budget") : "",
+        message: get("message"), sent_via: via, page: location.href
       };
-      if (get("email")) data._replyto = get("email");
-      return fetch(FORM_ENDPOINT, {
+    }
+
+    function post(url, data) {
+      return fetch(url, {
         method: "POST", keepalive: true,
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(data)
-      }).then(function (r) { return r.ok ? r.json() : { success: false }; })
-        .then(function (j) { var good = j && (j.success === true || j.success === "true"); if (good) sent = true; return good; })
+      }).then(function (r) { return r.json().catch(function () { return { success: false }; }); })
+        .then(function (j) { return !!j && (j.success === true || j.success === "true"); })
         .catch(function () { return false; });
+    }
+
+    // Save to the database (main record) and email a copy. Resolves true if either worked.
+    function save(via) {
+      if (sent || get("_honey")) return Promise.resolve(true);
+      var data = payload(via);
+      var mail = Object.assign({ _subject: "New enquiry: " + data.service + " (" + data.name + ")", _template: "table", _captcha: "false" }, data);
+      if (data.email) mail._replyto = data.email;
+      var a = post(LEAD_ENDPOINT, data);
+      var b = post(MAIL_ENDPOINT, mail);
+      return a.then(function (good) {
+        if (good) { sent = true; return true; }
+        return b.then(function (g2) { if (g2) sent = true; return g2; });
+      });
     }
 
     form.addEventListener("submit", function (e) {
@@ -162,7 +210,7 @@
         if (btn) { btn.disabled = false; btn.textContent = "Send enquiry"; }
         if (good) {
           track("enquiry-sent");
-          if (ok) { ok.hidden = false; ok.textContent = "Thank you, " + get("name") + ". Your enquiry has reached our team and we'll reply soon. For a faster reply, message us on WhatsApp as well."; }
+          if (ok) { ok.hidden = false; ok.textContent = "Thank you, " + get("name") + ". Your enquiry has reached our team and we'll reply soon. For a faster reply, message us on WhatsApp as well."; ok.scrollIntoView({ block: "nearest" }); }
           if (err) err.textContent = "";
         } else if (err) {
           err.textContent = "Sorry, that didn't send. Please use Send on WhatsApp or Send by email instead.";
@@ -175,7 +223,7 @@
     if (waBtn) waBtn.addEventListener("click", function () {
       if (!valid(false)) return;
       var msg = text();
-      // Open WhatsApp straight away (pop-up blockers need this inside the click), then save a copy.
+      // Open WhatsApp inside the click (pop-up blockers need this), then save a copy.
       var w = window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
       track("enquiry-whatsapp");
       save("whatsapp");
@@ -184,18 +232,8 @@
     if (mailBtn) mailBtn.addEventListener("click", function () {
       if (!valid(false)) return;
       track("enquiry-email");
-      var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Job support enquiry") + "&body=" + encodeURIComponent(text());
+      var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Enquiry: " + get("service")) + "&body=" + encodeURIComponent(text());
       save("email").then(function () { window.location.href = href; });
     });
-  }
-
-  // Pre-select technology on contact page from ?tech=
-  var techSel = document.querySelector('#enquiry [name="tech"]');
-  if (techSel) {
-    var q = new URLSearchParams(window.location.search).get("tech");
-    if (q) { for (var i = 0; i < techSel.options.length; i++) { if (techSel.options[i].value === q) techSel.selectedIndex = i; } }
-    var pq = new URLSearchParams(window.location.search).get("plan");
-    var planSel = document.querySelector('#enquiry [name="plan"]');
-    if (pq && planSel) { planSel.value = pq === "monthly" ? "Monthly" : (pq === "biweekly" ? "Bi-weekly" : ""); }
   }
 })();

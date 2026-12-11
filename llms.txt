@@ -1,0 +1,72 @@
+# Technolites (TECHNOLITES IT PRIVATE LIMITED)
+
+> Technolites is a registered Indian technology company (CIN U62020DL2026PTC463997, RoC-Delhi, incorporated 25 February 2026) that provides live IT job support 24/7 to IT professionals worldwide, builds websites, mobile apps, custom software, SaaS and AI solutions for projects of any size, helps companies hire IT talent, offers interview preparation and career support, and supports startups with MVPs, branding and technical advisory. Clients are mainly in the USA, UK, Canada, Australia, Europe and India.
+
+Contact: WhatsApp +91 77018 37315 · support@technolites.com · https://technolites.com/contact/ · available 24/7. Free consultation for every service.
+
+## Services
+
+- [IT job support](https://technolites.com/job-support/): live one-to-one help from experienced consultants with real work tasks, production issues, code reviews and meeting prep. Up to 5 sessions a week, monthly or bi-weekly plans, 25 technologies, 24/7 in any time zone. No passwords or confidential data are ever requested.
+- [Website, app and software development](https://technolites.com/technology/): Technolites designs and builds websites, web apps, mobile apps, SaaS and AI solutions for startups and enterprises in the USA, UK, Canada, Australia and Europe.
+- [Website development](https://technolites.com/technology/website-development/): Fast, mobile-friendly, search-optimised websites: business sites, landing pages, e-commerce stores and WordPress, Shopify or headless CMS builds. Free estimate.
+- [Mobile app development](https://technolites.com/technology/mobile-app-development/): Mobile app development for iOS and Android with Flutter, React Native, Swift and Kotlin. MVPs, consumer apps and business apps, from design to App Store launch.
+- [Custom software & SaaS](https://technolites.com/technology/custom-software-development/): Custom software development: web applications, SaaS products, customer portals, internal tools, APIs and integrations, built and supported by Technolites.
+- [AI & automation](https://technolites.com/technology/ai-automation/): AI chatbots and assistants, document processing, AI features in your product and workflow automation, built on OpenAI, Claude and open-source models.
+- [IT recruitment and career support](https://technolites.com/talent/): Hire developers and IT staff, or get help with your own IT career: resume reviews, interview preparation, job search guidance and live job support after you're hired.
+- [IT interview preparation and career support](https://technolites.com/talent/career-support/): Mock interviews, resume and LinkedIn reviews and job-search guidance for IT professionals targeting roles in the USA, UK, Canada, Australia and Europe.
+- [Startup MVP development and advisory](https://technolites.com/startup/): Technolites helps founders launch: MVP web and mobile apps, branding, cloud infrastructure, technical advisory and hiring your first engineers.
+
+## Job support technologies
+
+- [DevOps job support](https://technolites.com/job-support/services/devops-job-support/): CI/CD pipelines, infrastructure as code, containers and release troubleshooting.
+- [AWS job support](https://technolites.com/job-support/services/aws-job-support/): EC2, IAM, VPC, Lambda, EKS and day-to-day AWS tasks.
+- [Azure job support](https://technolites.com/job-support/services/azure-job-support/): Azure resources, Entra ID, networking, AKS and Azure DevOps.
+- [GCP job support](https://technolites.com/job-support/services/gcp-job-support/): Google Cloud projects, IAM, GKE, Cloud Run and BigQuery basics.
+- [Cloud (Multi-cloud) job support](https://technolites.com/job-support/services/cloud-job-support/): Cross-cloud architecture, migrations and cloud fundamentals.
+- [Kubernetes job support](https://technolites.com/job-support/services/kubernetes-job-support/): Pods, deployments, networking, Helm and cluster troubleshooting.
+- [Linux job support](https://technolites.com/job-support/services/linux-job-support/): Administration, shell scripting, services, storage and performance.
+- [SAP job support](https://technolites.com/job-support/services/sap-job-support/): SAP modules, configuration, ABAP and S/4HANA project tasks.
+- [Database (DBA) job support](https://technolites.com/job-support/services/dba-job-support/): Oracle, SQL Server, PostgreSQL and MySQL administration and tuning.
+- [Power BI job support](https://technolites.com/job-support/services/power-bi-job-support/): Data models, DAX, Power Query, report design and refresh issues.
+- [Java job support](https://technolites.com/job-support/services/java-job-support/): Core Java, Spring Boot, microservices, testing and debugging.
+- [Python job support](https://technolites.com/job-support/services/python-job-support/): Python applications, scripting, APIs, automation and testing.
+- [ServiceNow job support](https://technolites.com/job-support/services/servicenow-job-support/): ITSM, scripting, flows, integrations and platform administration.
+- [Full Stack job support](https://technolites.com/job-support/services/full-stack-job-support/): Frontend, backend, databases and deployment working together.
+- [Networking job support](https://technolites.com/job-support/services/network-job-support/): Routing, switching, firewalls, VPNs, DNS and connectivity issues.
+- [Cyber Security job support](https://technolites.com/job-support/services/cyber-security-job-support/): Security operations, vulnerability management, cloud security and compliance.
+- [Data Engineering job support](https://technolites.com/job-support/services/data-engineering-job-support/): Pipelines, Spark, Airflow, ETL/ELT and data modelling.
+- [Wiz job support](https://technolites.com/job-support/services/wiz-job-support/): Wiz cloud security findings, policies, integrations and remediation.
+- [Salesforce job support](https://technolites.com/job-support/services/salesforce-job-support/): Admin, Apex, LWC, Flows and integrations.
+- [Snowflake job support](https://technolites.com/job-support/services/snowflake-job-support/): Warehouses, SQL, data loading, performance and cost control.
+- [Databricks job support](https://technolites.com/job-support/services/databricks-job-support/): Notebooks, Delta Lake, Spark tuning, Unity Catalog and jobs.
+- [Tableau job support](https://technolites.com/job-support/services/tableau-job-support/): Calculations, LOD expressions, dashboards and Tableau Server.
+- [React job support](https://technolites.com/job-support/services/react-job-support/): Components, hooks, state management, testing and performance.
+- [Node.js job support](https://technolites.com/job-support/services/nodejs-job-support/): APIs, async code, Express/NestJS, databases and debugging.
+- [QA Automation job support](https://technolites.com/job-support/services/qa-automation-job-support/): Selenium, Playwright, Cypress, API testing and test frameworks.
+
+## Job support by country
+
+
+## Key facts
+
+- Plans: monthly or bi-weekly, up to 5 sessions a week, custom quote after a free consultation, no free trial, cancel with 2 weeks' notice.
+- Payment: UPI and net banking (India), international bank transfer (SWIFT) or Wise; PayPal coming soon.
+- Sessions on Zoom, Google Meet, Microsoft Teams or WhatsApp.
+- Technolites does not attend interviews on anyone's behalf; it prepares candidates through practice and feedback.
+
+## Guides
+
+- [What is IT job support? A plain-English guide](https://technolites.com/job-support/blog/what-is-it-job-support/): IT job support explained: what it is, who uses it, how sessions work, what it costs and how to choose a provider safely.
+- [Outsourcing web and app development to India: a practical checklist](https://technolites.com/job-support/blog/outsourcing-web-and-app-development-to-india/): A checklist for companies in the USA, UK, Canada, Australia and Europe hiring an Indian development partner for a website, app or software project.
+- [Preparing for IT interviews in the US, UK, Canada and Australia](https://technolites.com/job-support/blog/it-interview-preparation-us-uk/): How technical interviews differ by country, what recruiters expect on your resume, and how to practise for coding, system design and behavioural rounds.
+- [What to share (and what not to share) before a job support session](https://technolites.com/job-support/blog/what-to-share-before-a-job-support-session/): How to prepare for a live troubleshooting session so you get help faster, without sharing passwords or confidential company information.
+- [Your first 90 days in a new IT role: a practical plan](https://technolites.com/job-support/blog/first-90-days-in-a-new-it-role/): A week-by-week approach to learning a new codebase, tools and team when you start a new IT job.
+- [Monthly or bi-weekly job support: which plan fits you?](https://technolites.com/job-support/blog/monthly-vs-bi-weekly-job-support/): How to choose between monthly and bi-weekly job support plans, and how to decide how many sessions a week you need.
+
+## Policies
+
+- [Pricing and plans](https://technolites.com/job-support/pricing/)
+- [FAQ](https://technolites.com/job-support/faq/)
+- [Privacy policy](https://technolites.com/job-support/privacy-policy/)
+- [Terms](https://technolites.com/job-support/terms/)
+- [Cancellation and refunds](https://technolites.com/job-support/cancellation-policy/)

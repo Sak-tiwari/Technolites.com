@@ -274,3 +274,25 @@ a.card h3{color:var(--navy)}
 
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form-ok{color:#067647;background:#ecfdf3;border:1px solid #abefc6;border-radius:10px;padding:12px 14px;font-weight:500}
+[hidden]{display:none!important}
+.sub-nav{border-top:1px solid var(--line);background:var(--blue-50)}
+.sub-nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sub-nav ul::-webkit-scrollbar{display:none}
+.sub-nav a{display:block;white-space:nowrap;padding:.55em .8em;font-family:var(--head);font-weight:500;font-size:.88rem;color:var(--navy-700);text-decoration:none;border-bottom:2px solid transparent}
+.sub-nav a:hover,.sub-nav a[aria-current="page"]{color:var(--navy);border-bottom-color:var(--orange)}
+.nav a{white-space:nowrap}
+@media (max-width:1180px) and (min-width:981px){.nav a{padding:.5em .55em;font-size:.9rem}.nav .btn{margin-left:4px}}
+.card.link{display:block;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.card.link:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card .more{display:inline-block;margin-top:8px;font-weight:600;color:var(--orange-ink)}
+.card > .label{display:inline-block;font-family:var(--head);font-weight:600;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:var(--orange-ink);margin-bottom:6px}
+.stack-list{columns:2;column-gap:32px;padding-left:1.1em}
+.stack-list li{break-inside:avoid;margin-bottom:6px}
+@media (max-width:640px){.stack-list{columns:1}}
+.journey{counter-reset:j;list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.journey li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+.journey li::before{counter-increment:j;content:"0" counter(j);font-family:var(--head);font-weight:700;color:var(--orange);font-size:1.4rem;display:block;margin-bottom:6px}
+@media (max-width:900px){.journey{grid-template-columns:1fr}}
+.tz-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tz-table th,.tz-table td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+.tz-table th{color:var(--muted);font-weight:500}
