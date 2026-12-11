@@ -2,6 +2,12 @@
 (function () {
   "use strict";
 
+  // Until GitHub's HTTPS enforcement is back on, send http visitors to the secure address.
+  if (location.protocol === "http:" && location.hostname === "technolites.com") {
+    location.replace("https://technolites.com" + location.pathname + location.search + location.hash);
+    return;
+  }
+
   var WA_NUMBER = "917701837315";
   var EMAIL = "support@technolites.com";
 
