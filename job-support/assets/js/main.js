@@ -1,4 +1,4 @@
-/* Technolites Job Support — site script (no tracking, no cookies) */
+/* Technolites Job Support — site script (no cookies; cookie-free GoatCounter visit counts) */
 (function () {
   "use strict";
 
@@ -76,24 +76,50 @@
   });
 
   // ---- Contact form: composes a WhatsApp or email message (nothing is stored) ----
+  // ---- Visit and click counting (GoatCounter, no cookies) ----------------
+  function track(name) {
+    try {
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: name, title: location.pathname, event: true });
+      }
+    } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("wa.me/") > -1) track("click-whatsapp");
+    else if (h.indexOf("mailto:") === 0) track("click-email");
+    else if (h.indexOf("/contact/") > -1) track("click-contact");
+  });
+
+  // ---- Enquiry form: every enquiry is emailed to the team ------------------
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
   var form = document.getElementById("enquiry");
   if (form) {
     var tz = form.querySelector('[name="timezone"]');
     if (tz && !tz.value) tz.value = localZone();
+    var err = form.querySelector(".form-error");
+    var ok = form.querySelector(".form-ok");
+    var sent = false;
+    var get = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; };
 
-    function collect() {
-      var get = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; };
-      var err = form.querySelector(".form-error");
-      if (!get("name") || !get("tech") || !get("message")) {
-        if (err) err.textContent = "Please add your name, the technology and a short description.";
-        return null;
-      }
-      if (err) err.textContent = "";
+    function valid(needContact) {
+      var msg = "";
+      if (!get("name") || !get("tech") || !get("message")) msg = "Please add your name, the technology and a short description.";
+      else if (needContact && !get("email") && !get("phone")) msg = "Please add your email or WhatsApp number so we can reply.";
+      else if (get("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("email"))) msg = "Please check your email address.";
+      if (err) err.textContent = msg;
+      return !msg;
+    }
+
+    function text() {
       return [
         "Hello Technolites, I'd like a free job support consultation.",
         "",
         "Name: " + get("name"),
         get("email") ? "Email: " + get("email") : "",
+        get("phone") ? "WhatsApp: " + get("phone") : "",
         get("country") ? "Country: " + get("country") : "",
         get("timezone") ? "Time zone: " + get("timezone") : "",
         "Technology: " + get("tech"),
@@ -105,16 +131,60 @@
       ].filter(function (l, i, arr) { return l !== "" || (arr[i - 1] !== ""); }).join("\n");
     }
 
-    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    // Send the enquiry to the team's inbox. `via` records which button was used.
+    function save(via) {
+      if (sent || get("_honey")) return Promise.resolve(true);
+      var data = {
+        _subject: "New job support enquiry: " + get("tech") + " (" + get("name") + ")",
+        _template: "table",
+        _captcha: "false",
+        name: get("name"), email: get("email"), whatsapp: get("phone"),
+        country: get("country"), time_zone: get("timezone"), technology: get("tech"),
+        plan: get("plan"), sessions_per_week: get("sessions"), message: get("message"),
+        sent_via: via, page: location.href
+      };
+      if (get("email")) data._replyto = get("email");
+      return fetch(FORM_ENDPOINT, {
+        method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (r) { if (r.ok) sent = true; return r.ok; })
+        .catch(function () { return false; });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!valid(true)) return;
+      var btn = form.querySelector("[data-send='form']");
+      if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+      save("form").then(function (good) {
+        if (btn) { btn.disabled = false; btn.textContent = "Send enquiry"; }
+        if (good) {
+          track("enquiry-sent");
+          if (ok) { ok.hidden = false; ok.textContent = "Thank you, " + get("name") + ". Your enquiry has reached our team and we'll reply soon. For a faster reply, message us on WhatsApp as well."; }
+          if (err) err.textContent = "";
+        } else if (err) {
+          err.textContent = "Sorry, that didn't send. Please use Send on WhatsApp or Send by email instead.";
+        }
+      });
+    });
+
     var waBtn = form.querySelector("[data-send='whatsapp']");
     var mailBtn = form.querySelector("[data-send='email']");
     if (waBtn) waBtn.addEventListener("click", function () {
-      var msg = collect(); if (!msg) return;
-      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      if (!valid(false)) return;
+      var msg = text();
+      // Open WhatsApp straight away (pop-up blockers need this inside the click), then save a copy.
+      var w = window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      track("enquiry-whatsapp");
+      save("whatsapp");
+      if (!w) window.location.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
     });
     if (mailBtn) mailBtn.addEventListener("click", function () {
-      var msg = collect(); if (!msg) return;
-      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Job support enquiry") + "&body=" + encodeURIComponent(msg);
+      if (!valid(false)) return;
+      track("enquiry-email");
+      var href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Job support enquiry") + "&body=" + encodeURIComponent(text());
+      save("email").then(function () { window.location.href = href; });
     });
   }
 
