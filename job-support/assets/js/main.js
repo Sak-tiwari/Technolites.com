@@ -148,7 +148,8 @@
         method: "POST", keepalive: true,
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify(data)
-      }).then(function (r) { if (r.ok) sent = true; return r.ok; })
+      }).then(function (r) { return r.ok ? r.json() : { success: false }; })
+        .then(function (j) { var good = j && (j.success === true || j.success === "true"); if (good) sent = true; return good; })
         .catch(function () { return false; });
     }
 
