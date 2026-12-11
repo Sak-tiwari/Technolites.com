@@ -13,6 +13,7 @@ Contact: WhatsApp +91 77018 37315 · support@technolites.com · https://technoli
 - [Custom software & SaaS](https://technolites.com/technology/custom-software-development/): Custom software development: web applications, SaaS products, customer portals, internal tools, APIs and integrations, built and supported by Technolites.
 - [AI & automation](https://technolites.com/technology/ai-automation/): AI chatbots and assistants, document processing, AI features in your product and workflow automation, built on OpenAI, Claude and open-source models.
 - [IT recruitment and career support](https://technolites.com/talent/): Hire developers and IT staff, or get help with your own IT career: resume reviews, interview preparation, job search guidance and live job support after you're hired.
+- [Dedicated developers and IT staff augmentation](https://technolites.com/talent/hire-developers/): Hire dedicated developers, QA and DevOps engineers from Technolites: they join your team, work in your time zone and you own the code. For US, UK, Canada, Australia and Europe.
 - [IT interview preparation and career support](https://technolites.com/talent/career-support/): Mock interviews, resume and LinkedIn reviews and job-search guidance for IT professionals targeting roles in the USA, UK, Canada, Australia and Europe.
 - [Startup MVP development and advisory](https://technolites.com/startup/): Technolites helps founders launch: MVP web and mobile apps, branding, cloud infrastructure, technical advisory and hiring your first engineers.
 
@@ -56,6 +57,9 @@ Contact: WhatsApp +91 77018 37315 · support@technolites.com · https://technoli
 
 ## Guides
 
+- [Dedicated developers vs freelancers vs an agency: which should you hire?](https://technolites.com/job-support/blog/dedicated-developers-vs-freelancers-vs-agency/): A plain comparison for companies in the US, UK, Canada, Australia and Europe deciding how to get software built: cost, control, speed and risk.
+- [How much does a website or app cost? What really drives the price](https://technolites.com/job-support/blog/how-much-does-a-website-or-app-cost/): The factors that decide the cost of a website, web app or mobile app, and how to get an accurate quote quickly.
+- [10 common DevOps problems at work, and how to start fixing them](https://technolites.com/job-support/blog/common-devops-problems-at-work/): Failing pipelines, Kubernetes CrashLoopBackOff, Terraform state locks and more: a practical checklist for DevOps engineers who are stuck.
 - [What is IT job support? A plain-English guide](https://technolites.com/job-support/blog/what-is-it-job-support/): IT job support explained: what it is, who uses it, how sessions work, what it costs and how to choose a provider safely.
 - [Outsourcing web and app development to India: a practical checklist](https://technolites.com/job-support/blog/outsourcing-web-and-app-development-to-india/): A checklist for companies in the USA, UK, Canada, Australia and Europe hiring an Indian development partner for a website, app or software project.
 - [Preparing for IT interviews in the US, UK, Canada and Australia](https://technolites.com/job-support/blog/it-interview-preparation-us-uk/): How technical interviews differ by country, what recruiters expect on your resume, and how to practise for coding, system design and behavioural rounds.
