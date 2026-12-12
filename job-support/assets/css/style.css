@@ -163,7 +163,7 @@ a.card h3{color:var(--navy)}
 @media (max-width:640px){.time-card{grid-template-columns:1fr}.time-card > div + div{border-left:0;border-top:1px solid var(--line)}}
 
 /* Pillars */
-.pillar{position:relative}
+.pillar{position:relative}.pillar h3 a{color:var(--navy);text-decoration:none}.pillar h3 a:hover{text-decoration:underline}.pillar .sub a{color:inherit;text-decoration:underline;text-decoration-color:var(--blue-100);text-underline-offset:3px}.pillar .sub a:hover{color:var(--orange-ink)}.pillar .sub a.more{font-weight:700;color:var(--ink,inherit);text-decoration:none}
 .pillar .num{font-family:var(--head);font-weight:700;font-size:2rem;color:var(--blue-100);line-height:1;margin-bottom:6px}
 .pillar.here{border:2px solid var(--orange-ink)}
 .pillar .here-badge{position:absolute;top:16px;right:16px;background:var(--orange-ink);color:#fff;font-family:var(--head);font-weight:600;font-size:.72rem;padding:.25em .7em;border-radius:999px}

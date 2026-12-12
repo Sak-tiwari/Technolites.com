@@ -16,6 +16,17 @@ Contact: WhatsApp +91 77018 37315 · support@technolites.com · https://technoli
 - [Dedicated developers and IT staff augmentation](https://technolites.com/talent/hire-developers/): Hire dedicated developers, QA and DevOps engineers from Technolites: they join your team, work in your time zone and you own the code. For US, UK, Canada, Australia and Europe.
 - [IT interview preparation and career support](https://technolites.com/talent/career-support/): Mock interviews, resume and LinkedIn reviews and job-search guidance for IT professionals targeting roles in the USA, UK, Canada, Australia and Europe.
 - [Startup MVP development and advisory](https://technolites.com/startup/): Technolites helps founders launch: MVP web and mobile apps, branding, cloud infrastructure, technical advisory and hiring your first engineers.
+- [Cyber security](https://technolites.com/technology/cyber-security/): Security reviews, vulnerability assessment and penetration testing, cloud hardening, secure development and compliance readiness for startups and growing companies.
+- [Cloud & DevOps](https://technolites.com/technology/cloud-devops/): Cloud setup and migration, CI/CD pipelines, Docker and Kubernetes, infrastructure as code, monitoring and cloud cost reduction on AWS, Azure and Google Cloud.
+- [IT recruitment](https://technolites.com/talent/recruitment/): IT recruitment for software, cloud, data, QA and IT support roles: role scoping, sourcing, technical screening and a shortlist of candidates who fit.
+- [IT resume and LinkedIn review](https://technolites.com/talent/resume-review/): Resume, CV and LinkedIn reviews for IT professionals: tailored to US, UK, Canadian, Australian and European employers, with clear achievements and the right keywords.
+- [IT upskilling, coaching and mentoring](https://technolites.com/transformation/): Grow your IT career with Technolites: one-to-one upskilling in cloud, DevOps, data and development, career coaching and mentoring, and live IT job support 24/7.
+- [One-to-one IT upskilling and training](https://technolites.com/transformation/upskilling/): Live one-to-one IT training with experienced engineers: AWS, Azure, DevOps, Kubernetes, data, Python, Java and more, built around your goal and your schedule.
+- [IT career mentoring and coaching](https://technolites.com/transformation/mentoring-and-coaching/): One-to-one mentoring and career coaching for developers, cloud, DevOps and data professionals: direction, growth plans, promotions and confidence at work.
+- [Startup product strategy](https://technolites.com/startup/strategy/): Product strategy for founders: problem and user definition, MVP scope, feature priorities, technical roadmap, build-versus-buy decisions and realistic budgets.
+- [Startup branding and design](https://technolites.com/startup/branding/): Branding for startups: name and logo direction, colours and typography, brand guidelines, a launch website and an investor pitch deck that look consistent.
+- [Startup infrastructure setup](https://technolites.com/startup/infrastructure/): Set up startup infrastructure properly from day one: domain and business email, cloud hosting, CI/CD, backups, monitoring, security and two-step verification.
+- [Startup technical advisory](https://technolites.com/startup/advisory/): Technical advisory for founders: architecture reviews, vendor and agency choices, hiring your first engineers, investor technical questions and ongoing CTO-level guidance.
 
 ## Job support technologies
 
