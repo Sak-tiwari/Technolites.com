@@ -197,7 +197,7 @@
     function save(via) {
       if (sent || get("_honey")) return Promise.resolve(true);
       var data = payload(via);
-      var mail = Object.assign({ _subject: "New enquiry: " + data.service + " (" + data.name + ")", _template: "table", _captcha: "false" }, data);
+      var mail = Object.assign({ _subject: "New enquiry: " + data.service + " (" + data.name + ")", _template: "table", _captcha: "false", _cc: "contact@technolites.com" }, data);
       if (data.email) mail._replyto = data.email;
       var a = post(LEAD_ENDPOINT, data);
       var b = post(MAIL_ENDPOINT, mail);
