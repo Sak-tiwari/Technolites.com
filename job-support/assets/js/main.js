@@ -2,6 +2,12 @@
 (function () {
   "use strict";
 
+  // Refuse to run inside someone else's frame (clickjacking protection)
+  if (window.top !== window.self) {
+    try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; }
+    return;
+  }
+
   // Until GitHub's HTTPS enforcement is back on, send http visitors to the secure address.
   if (location.protocol === "http:" && location.hostname === "technolites.com") {
     location.replace("https://technolites.com" + location.pathname + location.search + location.hash);
@@ -109,13 +115,13 @@
   });
 
   // ---- Enquiry form ---------------------------------------------------------
-  // Every enquiry is saved to the Technolites lead database and a copy is emailed.
+  // Every enquiry is saved to the Technolites lead database, which emails the team.
   var LEAD_ENDPOINT = "https://technolites-leads.vercel.app/api/lead";
-  var MAIL_ENDPOINT = "https://formsubmit.co/ajax/" + EMAIL;
   var JOB = ["Job support", "Interview and career help"];
   var PROJECT = ["Website development", "Mobile app development", "Custom software or SaaS", "AI and automation", "Hiring and recruitment", "Startup services"];
   var form = document.getElementById("enquiry");
   if (form) {
+    var loadedAt = Date.now();
     var q = new URLSearchParams(window.location.search);
     var get = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; };
     var setSel = function (n, v) { var el = form.querySelector('[name="' + n + '"]'); if (!el || !v) return; for (var i = 0; i < el.options.length; i++) { if (el.options[i].value === v) { el.selectedIndex = i; return; } } };
@@ -193,18 +199,12 @@
         .catch(function () { return false; });
     }
 
-    // Save to the database (main record) and email a copy. Resolves true if either worked.
+    // Save to the lead database; the server emails the team. Resolves true when saved.
     function save(via) {
       if (sent || get("_honey")) return Promise.resolve(true);
       var data = payload(via);
-      var mail = Object.assign({ _subject: "New enquiry: " + data.service + " (" + data.name + ")", _template: "table", _captcha: "false" }, data);
-      if (data.email) mail._replyto = data.email;
-      var a = post(LEAD_ENDPOINT, data);
-      var b = post(MAIL_ENDPOINT, mail);
-      return a.then(function (good) {
-        if (good) { sent = true; return true; }
-        return b.then(function (g2) { if (g2) sent = true; return g2; });
-      });
+      data._t = loadedAt;
+      return post(LEAD_ENDPOINT, data).then(function (good) { if (good) sent = true; return good; });
     }
 
     form.addEventListener("submit", function (e) {
