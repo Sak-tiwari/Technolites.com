@@ -1,12 +1,12 @@
 # Technolites (TECHNOLITES IT PRIVATE LIMITED)
 
-> Technolites is a registered Indian technology company (CIN U62020DL2026PTC463997, RoC-Delhi, incorporated 25 February 2026) that provides live IT job support 24/7 to IT professionals worldwide, builds websites, mobile apps, custom software, SaaS and AI solutions for projects of any size, helps companies hire IT talent, offers interview preparation and career support, and supports startups with MVPs, branding and technical advisory. Clients are mainly in the USA, UK, Canada, Australia, Europe and India.
+> Technolites is a registered Indian technology company (CIN U62020DL2026PTC463997, RoC-Delhi, incorporated 25 February 2026) that provides live IT job support 24/7 to IT professionals worldwide, builds websites, mobile apps, custom software, SaaS and AI solutions for projects of any size, helps companies hire IT talent, offers interview preparation and career support, and supports startups with MVPs, branding and technical advisory. It also offers one-to-one IT training, certification preparation, mock interviews and resume writing. Clients are mainly in the USA, UK, Canada, Australia, Europe and India. Technolites IT Private Limited (technolites.com) is not related to the 2018 video game called Technolites.
 
 Contact: WhatsApp +91 77018 37315 · support@technolites.com · https://technolites.com/contact/ · available 24/7. Free consultation for every service.
 
 ## Services
 
-- [IT job support](https://technolites.com/job-support/): live one-to-one help from experienced consultants with real work tasks, production issues, code reviews and meeting prep. Up to 5 sessions a week, monthly or bi-weekly plans, 25 technologies, 24/7 in any time zone. No passwords or confidential data are ever requested.
+- [IT job support](https://technolites.com/job-support/): live one-to-one help from experienced consultants with real work tasks, production issues, code reviews and meeting prep. Up to 5 sessions a week, monthly or bi-weekly plans, 27 technologies, 24/7 in any time zone. No passwords or confidential data are ever requested.
 - [Website, app and software development](https://technolites.com/technology/): Technolites designs and builds websites, web apps, mobile apps, SaaS and AI solutions for startups and enterprises in the USA, UK, Canada, Australia and Europe.
 - [Website development](https://technolites.com/technology/website-development/): Fast, mobile-friendly, search-optimised websites: business sites, landing pages, e-commerce stores and WordPress, Shopify or headless CMS builds. Free estimate.
 - [Mobile app development](https://technolites.com/technology/mobile-app-development/): Mobile app development for iOS and Android with Flutter, React Native, Swift and Kotlin. MVPs, consumer apps and business apps, from design to App Store launch.
